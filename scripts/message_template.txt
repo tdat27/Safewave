@@ -1,0 +1,10 @@
+🚨 <b>CẢNH BÁO TÉ NGÃ KHẨN CẤP (WiFi-DensePose ESP32)</b>
+
+👤 <b>Người giám sát:</b> {person_name}
+📍 <b>Khu vực phát hiện:</b> {room}
+🕒 <b>Thời gian:</b> {timestamp}
+📡 <b>Xác thực đa node:</b> {nodes} node ESP32 ({node_list}) · Độ tin cậy <b>{confidence:.0%}</b>
+📊 <b>Chi tiết cảm biến:</b> {reason}
+📞 <b>Liên hệ khẩn cấp:</b> {emergency_phone}
+
+👉 Vui lòng kiểm tra ngay và bấm nút <b>"✅ Đã kiểm tra"</b> bên dưới để tắt còi báo động trên hệ thống!

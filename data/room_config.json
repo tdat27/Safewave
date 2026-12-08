@@ -1,0 +1,53 @@
+{
+  "width_m": 5.0,
+  "height_m": 4.0,
+  "nodes": [
+    {
+      "node_id": 1,
+      "label": "Node 1 (Máy tính)",
+      "x_m": 1.83,
+      "y_m": 0.57,
+      "z_m": 1.2
+    },
+    {
+      "node_id": 2,
+      "label": "Node 2 (Trái)",
+      "x_m": 0.99,
+      "y_m": 2.63,
+      "z_m": 1.2
+    },
+    {
+      "node_id": 3,
+      "label": "Node 3 (Phải)",
+      "x_m": 3.03,
+      "y_m": 2.9,
+      "z_m": 1.2
+    }
+  ],
+  "zones": [
+    {
+      "id": "desk",
+      "name": "Khu bàn máy",
+      "x_min": 1.0,
+      "y_min": 0.0,
+      "x_max": 4.0,
+      "y_max": 1.6
+    },
+    {
+      "id": "center",
+      "name": "Trung tâm phòng",
+      "x_min": 1.0,
+      "y_min": 1.6,
+      "x_max": 4.0,
+      "y_max": 3.0
+    },
+    {
+      "id": "rear",
+      "name": "Khu phía sau",
+      "x_min": 0.0,
+      "y_min": 3.0,
+      "x_max": 5.0,
+      "y_max": 4.0
+    }
+  ]
+}

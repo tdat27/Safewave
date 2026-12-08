@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "sessions": {
+    "test_fall_1796741075": {
+      "session_id": "test_fall_1796741075",
+      "file_name": "test_fall_1796741075.jsonl",
+      "path": "data/recordings/test_fall_1796741075.jsonl",
+      "label": "fall",
+      "is_fall": true,
+      "split": "test",
+      "day": "2026-12-08",
+      "notes": "",
+      "duration_secs": 0.0,
+      "frame_count": 0,
+      "size_bytes": 0,
+      "has_raw_csi": false,
+      "label_inferred": false
+    },
+    "train_fall_1796740979": {
+      "session_id": "train_fall_1796740979",
+      "file_name": "train_fall_1796740979.jsonl",
+      "path": "data/recordings/train_fall_1796740979.jsonl",
+      "label": "fall",
+      "is_fall": true,
+      "split": "train",
+      "day": "2026-12-08",
+      "notes": "",
+      "duration_secs": 0.0,
+      "frame_count": 0,
+      "size_bytes": 0,
+      "has_raw_csi": false,
+      "label_inferred": false
+    },
+    "train_fall_1796740999": {
+      "session_id": "train_fall_1796740999",
+      "file_name": "train_fall_1796740999.jsonl",
+      "path": "data/recordings/train_fall_1796740999.jsonl",
+      "label": "fall",
+      "is_fall": true,
+      "split": "train",
+      "day": "2026-12-08",
+      "notes": "",
+      "duration_secs": 0.0,
+      "frame_count": 0,
+      "size_bytes": 0,
+      "has_raw_csi": false,
+      "label_inferred": false
+    }
+  }
+}

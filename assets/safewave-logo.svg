@@ -1,0 +1,20 @@
+<svg viewBox="0 0 48 48" width="1024" height="1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sw-logo-grad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="sw-shield-fill" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#123052" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#071526" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3.5L40.5 10.2V23.2C40.5 33.4 33.4 41.3 24 44.5C14.6 41.3 7.5 33.4 7.5 23.2V10.2L24 3.5Z" fill="url(#sw-shield-fill)" stroke="url(#sw-logo-grad)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M31.2 13.8C33.8 15.2 35.4 17.8 35.6 20.6" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/>
+  <path d="M16.8 34.2C14.2 32.8 12.6 30.2 12.4 27.4" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/>
+  <path d="M30.5 16.4C29.1 13.9 26.3 12.8 23.1 13.1C19.2 13.5 16.8 15.8 16.8 18.6C16.8 21.8 19.6 23.0 24.0 24.1C28.6 25.2 31.3 26.7 31.3 30.1C31.3 33.4 28.4 35.8 24.1 35.9C20.5 36.0 17.9 34.6 16.6 32.1" stroke="url(#sw-logo-grad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="8.2" r="1.7" fill="#38bdf8"/>
+  <circle cx="12.2" cy="31.5" r="1.5" fill="#34d399"/>
+  <circle cx="35.8" cy="16.5" r="1.5" fill="#38bdf8"/>
+</svg>
