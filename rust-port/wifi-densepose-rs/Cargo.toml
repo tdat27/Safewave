@@ -8,11 +8,10 @@ members = [
 [workspace.package]
 version = "0.3.0"
 edition = "2021"
-authors = ["rUv <ruv@ruv.net>", "WiFi-DensePose Contributors"]
+authors = ["Nguyen Pham Tuan Dat", "WiFi-DensePose Contributors"]
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/ruvnet/wifi-densepose"
-documentation = "https://docs.rs/wifi-densepose"
-keywords = ["wifi", "densepose", "csi", "pose-estimation", "rust"]
+repository = "https://github.com/tdat27/Safewave"
+keywords = ["wifi", "csi", "fall-detection", "esp32", "rust"]
 categories = ["science", "computer-vision"]
 
 [workspace.dependencies]

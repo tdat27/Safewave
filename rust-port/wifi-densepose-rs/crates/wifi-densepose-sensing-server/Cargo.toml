@@ -2,11 +2,10 @@
 name = "wifi-densepose-sensing-server"
 version.workspace = true
 edition.workspace = true
-description = "Lightweight Axum server for WiFi sensing UI with RuVector signal processing"
+description = "Lightweight Axum server for SafeWave Wi-Fi CSI sensing, fall detection, and multi-node fusion"
 license.workspace = true
-authors = ["rUv <ruv@ruv.net>", "WiFi-DensePose Contributors"]
+authors.workspace = true
 repository.workspace = true
-documentation = "https://docs.rs/wifi-densepose-sensing-server"
 keywords = ["wifi", "sensing", "server", "websocket", "csi"]
 categories = ["web-programming::http-server", "science"]
 readme = "README.md"

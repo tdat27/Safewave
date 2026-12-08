@@ -1,8 +1,6 @@
 # wifi-densepose-wifiscan
 
-[![Crates.io](https://img.shields.io/crates/v/wifi-densepose-wifiscan.svg)](https://crates.io/crates/wifi-densepose-wifiscan)
-[![Documentation](https://docs.rs/wifi-densepose-wifiscan/badge.svg)](https://docs.rs/wifi-densepose-wifiscan)
-[![License](https://img.shields.io/crates/l/wifi-densepose-wifiscan.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](../../../../LICENSE)
 
 Multi-BSSID WiFi scanning for Windows-enhanced DensePose sensing (ADR-022).
 
@@ -84,14 +82,9 @@ wifi-densepose-wifiscan/src/
   error.rs        -- WifiScanError
 ```
 
-## Related Crates
+## Related Crate
 
-| Crate | Role |
-|-------|------|
-| [`wifi-densepose-signal`](../wifi-densepose-signal) | Advanced CSI signal processing |
-| [`wifi-densepose-vitals`](../wifi-densepose-vitals) | Vital sign extraction from CSI |
-| [`wifi-densepose-hardware`](../wifi-densepose-hardware) | ESP32 and other hardware interfaces |
-| [`wifi-densepose-mat`](../wifi-densepose-mat) | Disaster detection using multi-AP data |
+- [`wifi-densepose-sensing-server`](../wifi-densepose-sensing-server) — SafeWave sensing server and multi-node fall detector
 
 ## License
 
