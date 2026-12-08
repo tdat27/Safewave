@@ -1,9 +1,5 @@
 # SafeWave
 
-<p align="center">
-  <img src="assets/safewave-small-gemini.jpg" alt="SafeWave — Wi-Fi CSI Fall Detection" width="100%">
-</p>
-
 **SafeWave** là nguyên mẫu hệ thống giám sát an toàn và phát hiện té ngã không hình ảnh qua sóng Wi-Fi CSI (*Channel State Information*), sử dụng 03 bo mạch **ESP32-S3** thu thụ động từ một bộ phát Wi-Fi 2,4 GHz sẵn có trong phòng, kết hợp máy chủ **Rust** xử lý thời gian thực, giao diện web **Realtime Focus** và cảnh báo hai chiều qua **Telegram**.
 
 - **Không camera, không thu âm, không thiết bị đeo** — dữ liệu CSI được giữ và xử lý hoàn toàn cục bộ trên máy tính tại nhà.
