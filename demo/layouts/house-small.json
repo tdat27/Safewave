@@ -1,0 +1,96 @@
+{
+  "$schema": "./layout.schema.json",
+  "schema": "safewave.layout/v1",
+  "id": "house-small",
+  "name": "Nhà nhỏ 1 phòng ngủ",
+  "category": "house",
+  "description": "Nhà 8,4 × 6,2 m: phòng khách, phòng ngủ, nhà vệ sinh, bếp, hành lang. Router và laptop ở phòng khách; 3 bo ESP32-S3 bố trí để mọi phòng đều có tia CSI đi qua, không bo nào đặt trong nhà vệ sinh.",
+  "wallHeight": 2.05,
+  "wallThickness": 0.10,
+  "camera": { "yaw": -0.62, "pitch": 0.70 },
+  "site": {
+    "bounds": [-0.9, -0.9, 9.3, 7.2],
+    "ground": "#C9D9C4",
+    "label": "Sân / lối đi quanh nhà",
+    "labelAt": [4.2, 6.85]
+  },
+  "rooms": [
+    { "id": "living", "name": "Phòng khách", "type": "living", "rect": [0, 3.0, 8.4, 6.2], "floor": "#A3B7CB", "monitor": true, "labelAt": [5.4, 5.6] },
+    { "id": "bedroom", "name": "Phòng ngủ", "type": "bedroom", "rect": [0, 0, 3.8, 3.0], "floor": "#9EB3C8", "monitor": true, "labelAt": [2.75, 2.2] },
+    { "id": "bathroom", "name": "Nhà vệ sinh", "type": "bathroom", "rect": [3.8, 0, 5.8, 2.2], "floor": "#94AEC8", "monitor": true, "labelAt": [4.6, 1.55] },
+    { "id": "hall", "name": "Hành lang", "type": "hall", "rect": [3.8, 2.2, 5.8, 3.0], "floor": "#AFC0D1", "monitor": true, "labelAt": [4.8, 2.6] },
+    { "id": "kitchen", "name": "Bếp", "type": "kitchen", "rect": [5.8, 0, 8.4, 3.0], "floor": "#A8B9C8", "monitor": true, "labelAt": [7.6, 2.4] }
+  ],
+  "floors": [
+    { "rect": [3.85, 0.05, 4.85, 1.05], "color": "#86A3C0", "tile": true, "label": "Khu tắm", "labelAt": [4.35, 0.78], "labelMaxWidth": 0.8 }
+  ],
+  "walls": [
+    { "from": [0, 0], "to": [8.4, 0], "openings": [
+      { "type": "window", "at": [2.30, 3.50], "sill": 0.90, "top": 1.85 },
+      { "type": "window", "at": [4.95, 5.55], "sill": 1.45, "top": 1.90 },
+      { "type": "window", "at": [6.30, 7.40], "sill": 1.00, "top": 1.85 }
+    ] },
+    { "from": [0, 6.2], "to": [8.4, 6.2], "openings": [
+      { "type": "door", "at": [1.55, 2.45], "swing": -1 },
+      { "type": "window", "at": [4.60, 6.60], "sill": 0.80, "top": 1.85 }
+    ] },
+    { "from": [0, 0], "to": [0, 6.2] },
+    { "from": [8.4, 0], "to": [8.4, 6.2] },
+    { "from": [0, 3.0], "to": [8.4, 3.0], "openings": [
+      { "type": "door", "at": [2.55, 3.35], "swing": -1 },
+      { "type": "opening", "at": [4.20, 5.40] },
+      { "type": "opening", "at": [6.40, 7.60] }
+    ] },
+    { "from": [3.8, 0], "to": [3.8, 3.0] },
+    { "from": [5.8, 0], "to": [5.8, 3.0] },
+    { "from": [3.8, 2.2], "to": [5.8, 2.2], "openings": [ { "type": "door", "at": [3.95, 4.70], "swing": -1 } ] },
+    { "from": [4.85, 0.05], "to": [4.85, 1.05], "material": "glass", "thickness": 0.05, "height": 1.85 }
+  ],
+  "furniture": [
+    { "id": "bed", "name": "Giường đôi", "template": "bed-double", "at": [0.30, 0.10] },
+    { "id": "nightstand", "name": "Tủ đầu giường", "template": "nightstand", "at": [2.15, 0.12] },
+    { "id": "wardrobe", "name": "Tủ quần áo", "template": "wardrobe", "at": [3.12, 0.15] },
+    { "id": "shower", "name": "Cột sen tắm", "template": "shower-column", "at": [3.88, 0.35], "movable": false },
+    { "id": "toilet", "name": "Bồn cầu", "template": "toilet", "at": [5.12, 0.25], "rot": 180 },
+    { "id": "vanity", "name": "Tủ lavabo", "template": "vanity", "at": [5.14, 1.05] },
+    { "id": "mirror", "name": "Gương tráng bạc", "template": "mirror", "at": [5.65, 1.15], "movable": false },
+    { "id": "counter", "name": "Kệ bếp", "template": "kitchen-counter", "at": [5.95, 0.10] },
+    { "id": "fridge", "name": "Tủ lạnh", "template": "fridge", "at": [7.65, 0.85] },
+    { "id": "dining", "name": "Bàn ăn", "template": "dining-table", "at": [6.40, 1.65] },
+    { "id": "sofa", "name": "Sofa", "template": "sofa", "at": [0.12, 3.65] },
+    { "id": "coffee", "name": "Bàn trà", "template": "coffee-table", "at": [1.45, 4.25] },
+    { "id": "tv", "name": "Kệ TV", "template": "tv-console", "at": [2.90, 3.75] },
+    { "id": "shoes", "name": "Tủ giày", "template": "shoe-cabinet", "at": [2.60, 5.80] },
+    { "id": "desk", "name": "Bàn làm việc", "template": "desk", "at": [7.40, 4.20] },
+    { "id": "chair", "name": "Ghế làm việc", "template": "chair", "at": [6.92, 4.70] }
+  ],
+  "devices": {
+    "router": { "at": [3.10, 4.65, 1.35], "tip": "Router đặt trên kệ treo phía trên tủ TV, gần tâm căn nhà, để tia CSI tỏa tới cả 3 bo ở phòng ngủ, bếp và phòng khách." },
+    "laptop": { "at": [7.86, 4.90], "tip": "Laptop trung tâm đặt trên bàn làm việc ở phòng khách, nhận UDP từ 3 bo qua router." },
+    "nodes": [
+      { "at": [8.26, 0.14, 1.50], "tip": "M1 – góc bếp phía trên kệ bếp (1,5 m): tia router → M1 cắt chéo hành lang, cửa nhà vệ sinh và bếp." },
+      { "at": [0.14, 0.44, 1.30], "tip": "M2 – góc phòng ngủ phía trên đầu giường: tia router → M2 cắt qua khu giường, nơi dễ ngã khi bước xuống." },
+      { "at": [8.26, 4.64, 1.20], "tip": "M3 – tường phòng khách cạnh bàn laptop: phủ phòng khách và lối vào bếp, dây nguồn 5 V đi chung ổ cắm bàn làm việc." },
+      { "at": [8.26, 1.64, 1.40], "tip": "Bo mở rộng M4 (ý tưởng 6 bo): tường bếp cạnh tủ lạnh, tăng đồng thuận ≥ 2 bo cho bếp và nhà vệ sinh." },
+      { "at": [1.64, 0.14, 1.30], "tip": "Bo mở rộng M5: tường sau phòng ngủ, tạo tia thứ hai cắt khu giường." },
+      { "at": [8.24, 6.06, 1.20], "tip": "Bo mở rộng M6: góc trước phòng khách, phủ thêm khu sofa và cửa chính." }
+    ]
+  },
+  "outlets": [
+    [0.10, 2.30, 0.36], [2.10, 0.10, 0.36], [8.30, 0.78, 1.05], [8.30, 2.20, 0.36], [8.30, 5.80, 0.36]
+  ],
+  "person": {
+    "entry": [2.00, 5.60],
+    "patrol": [
+      [2.60, 3.45], [2.40, 4.70], [2.60, 3.45], [2.95, 3.45], [2.95, 2.40], [2.60, 1.60], [2.95, 2.40], [2.95, 3.45],
+      [4.80, 3.45], [4.80, 2.60], [4.30, 1.60], [4.80, 2.60], [4.80, 3.45], [7.00, 3.45], [7.00, 2.75], [7.00, 3.45],
+      [5.60, 4.70], [4.20, 3.60]
+    ]
+  },
+  "guide": [
+    { "title": "Router và laptop ở phòng khách", "body": "Router đặt trên kệ phía trên tủ TV, gần tâm nhà; laptop trên bàn làm việc nhận dữ liệu UDP từ các bo qua router." },
+    { "title": "3 bo phủ mọi phòng", "body": "M1 góc bếp, M2 góc phòng ngủ đầu giường, M3 tường phòng khách. Theo mô hình, mỗi phòng có ≥ 82% sàn được ít nhất 1 tia CSI đi qua (cả nhà ≈ 85%)." },
+    { "title": "Giới hạn của 3 bo cho cả căn nhà", "body": "Chỉ ≈ 22% sàn có ≥ 2 bo cùng bắt được cú ngã, nên bước đối chiếu chéo yếu. Bật 6 bo để nâng lên ≈ 71% (số liệu từ mô hình giả lập, chưa đo thực tế)." },
+    { "title": "Không đặt thiết bị trong nhà vệ sinh", "body": "Không bo nào nằm trong vùng ẩm; tia router → M1 xuyên vách cắt qua nhà vệ sinh. Kéo thử bo ra hành lang và xem \"Bản đồ phủ\"." }
+  ]
+}

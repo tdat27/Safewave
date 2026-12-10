@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "safewave.layout/v1",
+  "title": "SafeWave 3D layout",
+  "description": "Mô tả một ngôi nhà/căn phòng để mô hình 3D SafeWave dựng lại: tường, nội thất, router, laptop, các bo ESP32-S3, ổ cắm và đường đi của người thử. Đơn vị mét; trục x sang phải, trục y đi về phía trước (xuống dưới trong Top View), z là chiều cao.",
+  "type": "object",
+  "required": ["schema", "id", "name", "site", "rooms", "walls", "devices", "person"],
+  "definitions": {
+    "vec2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "rect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "[x0, y0, x1, y1] với x1 > x0, y1 > y0" },
+    "tipped": { "type": "object", "properties": { "tip": { "type": "string", "description": "Ghi chú hiện trong thẻ thông tin khi chọn thiết bị" } } }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "const": "safewave.layout/v1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}$", "description": "Định danh duy nhất, dùng cho ?layout=<id> trên URL" },
+    "name": { "type": "string" },
+    "category": { "type": "string", "enum": ["house", "room", "hospital", "care", "custom"], "default": "custom" },
+    "description": { "type": "string" },
+    "wallHeight": { "type": "number", "default": 2.05 },
+    "wallThickness": { "type": "number", "default": 0.10 },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "yaw": { "type": "number", "description": "Góc xoay ngang mặc định (rad)" },
+        "pitch": { "type": "number", "minimum": 0.32, "maximum": 1.5708, "description": "Góc nhìn xuống mặc định (rad); 1.5708 = Top View" }
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": ["bounds"],
+      "description": "Khu đất bao quanh (hành lang, sân, phòng kế bên). Mọi vật kéo thả được trong vùng này, kể cả ra ngoài phòng.",
+      "properties": {
+        "bounds": { "$ref": "#/definitions/rect" },
+        "ground": { "type": "string", "description": "Màu nền khu đất, ví dụ #C9D9C4" },
+        "label": { "type": "string" },
+        "labelAt": { "$ref": "#/definitions/vec2" }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "rect"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "description": "living | bedroom | bathroom | kitchen | hall | ward …; 'bathroom' là vùng ướt" },
+          "rect": { "$ref": "#/definitions/rect", "description": "Hình chữ nhật theo tâm tường" },
+          "floor": { "type": "string" },
+          "monitor": { "type": "boolean", "default": true, "description": "Tính vào bản đồ phủ sóng" },
+          "labelAt": { "$ref": "#/definitions/vec2" }
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "description": "Vùng đứng chi tiết cho nhãn RF (nếu bỏ trống sẽ dùng tên phòng)",
+      "items": {
+        "type": "object",
+        "required": ["name", "rects"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "rects": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/rect" } },
+          "labelAt": { "$ref": "#/definitions/vec2" }
+        }
+      }
+    },
+    "floors": {
+      "type": "array",
+      "description": "Mảng sàn phụ (khu tắm ướt, thảm…)",
+      "items": {
+        "type": "object",
+        "required": ["rect"],
+        "properties": {
+          "rect": { "$ref": "#/definitions/rect" },
+          "color": { "type": "string" },
+          "tile": { "type": "boolean" },
+          "label": { "type": "string" },
+          "labelAt": { "$ref": "#/definitions/vec2" },
+          "labelMaxWidth": { "type": "number" }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "description": "Đoạn tường theo tâm, song song trục x hoặc y. Góc tường và chỗ giao chữ T được động cơ tự cắt cho khỏi chồng nhau.",
+        "properties": {
+          "from": { "$ref": "#/definitions/vec2" },
+          "to": { "$ref": "#/definitions/vec2" },
+          "thickness": { "type": "number" },
+          "height": { "type": "number" },
+          "material": { "type": "string", "enum": ["wall", "glass"], "default": "wall" },
+          "openings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "at"],
+              "properties": {
+                "type": { "type": "string", "enum": ["door", "window", "opening"] },
+                "at": { "$ref": "#/definitions/vec2", "description": "[đầu, cuối] theo trục của tường (tọa độ tuyệt đối)" },
+                "swing": { "type": "integer", "enum": [-1, 0, 1], "description": "Cửa mở về phía −trục hay +trục vuông góc; 0 = không vẽ cánh" },
+                "hinge": { "type": "string", "enum": ["start", "end"], "default": "start" },
+                "sill": { "type": "number", "description": "Độ cao bệ cửa sổ" },
+                "top": { "type": "number", "description": "Độ cao mép trên cửa sổ" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "furniture": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "template": {
+            "type": "string",
+            "enum": ["bed-double", "bed-single", "hospital-bed", "nightstand", "medical-cabinet", "wardrobe", "desk", "chair", "sofa", "coffee-table", "tv-console", "dining-table", "kitchen-counter", "fridge", "toilet", "vanity", "shower-column", "mirror", "console-table", "shoe-cabinet"]
+          },
+          "at": { "$ref": "#/definitions/vec2", "description": "Góc nhỏ nhất của khối mẫu sau khi xoay" },
+          "rot": { "type": "integer", "enum": [0, 90, 180, 270] },
+          "movable": { "type": "boolean", "default": true },
+          "parts": {
+            "type": "array",
+            "description": "Thay cho template: [[x0, y0, x1, y1, z0, z1, kind], …], kind ∈ furn | furn-soft | furn-trim | furn-screen",
+            "items": { "type": "array", "minItems": 6, "maxItems": 7 }
+          }
+        }
+      }
+    },
+    "devices": {
+      "type": "object",
+      "required": ["router", "laptop", "nodes"],
+      "properties": {
+        "router": { "allOf": [{ "$ref": "#/definitions/tipped" }, { "type": "object", "required": ["at"], "properties": { "at": { "$ref": "#/definitions/vec3" } } }] },
+        "laptop": { "allOf": [{ "$ref": "#/definitions/tipped" }, { "type": "object", "required": ["at"], "properties": { "at": { "$ref": "#/definitions/vec2", "description": "Laptop tự đặt lên mặt đồ vật bên dưới" } } }] },
+        "nodes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "description": "3 phần tử đầu là cấu hình chuẩn; phần tử 4–6 dùng cho chế độ 6 bo",
+          "items": { "allOf": [{ "$ref": "#/definitions/tipped" }, { "type": "object", "required": ["at"], "properties": { "at": { "$ref": "#/definitions/vec3" } } }] }
+        }
+      }
+    },
+    "outlets": { "type": "array", "items": { "$ref": "#/definitions/vec3" }, "description": "Ổ cắm 5 V [x, y, z]" },
+    "person": {
+      "type": "object",
+      "required": ["entry", "patrol"],
+      "properties": {
+        "entry": { "$ref": "#/definitions/vec2" },
+        "patrol": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/vec2" }, "description": "Đường đi tuần khép kín, nên đi qua cửa" }
+      }
+    },
+    "guide": {
+      "type": "array",
+      "items": { "type": "object", "required": ["title"], "properties": { "title": { "type": "string" }, "body": { "type": "string" } } }
+    }
+  }
+}

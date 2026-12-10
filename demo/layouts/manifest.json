@@ -1,0 +1,9 @@
+{
+  "schema": "safewave.manifest/v1",
+  "default": "house-small",
+  "layouts": [
+    { "id": "house-small", "file": "house-small.json" },
+    { "id": "bedroom", "file": "bedroom.json" },
+    { "id": "bathroom", "file": "bathroom.json" }
+  ]
+}

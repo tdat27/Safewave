@@ -1,0 +1,69 @@
+{
+  "$schema": "./layout.schema.json",
+  "schema": "safewave.layout/v1",
+  "id": "bathroom",
+  "name": "Nhà vệ sinh",
+  "category": "room",
+  "description": "Nhà vệ sinh 2,8 × 2,6 m. Router và cả 3 bo ESP32-S3 đặt BÊN NGOÀI phòng (hành lang, vách phòng kế bên) để tránh ẩm và an toàn điện; sóng 2,4 GHz xuyên vách vào trong.",
+  "wallHeight": 2.05,
+  "wallThickness": 0.10,
+  "camera": { "yaw": -0.58, "pitch": 0.65 },
+  "site": {
+    "bounds": [-0.9, -1.1, 3.7, 3.5],
+    "ground": "#C3D3E4",
+    "label": "Hành lang & phòng kế bên",
+    "labelAt": [0.35, -0.85]
+  },
+  "rooms": [
+    { "id": "bathroom", "name": "Nhà vệ sinh", "type": "bathroom", "rect": [0, 0, 2.8, 2.6], "floor": "#9EB3C8", "monitor": true, "labelAt": [1.9, 1.2] }
+  ],
+  "zones": [
+    { "id": "door", "name": "Lối cửa ra vào", "rects": [[1.30, 0.05, 2.75, 0.95]], "labelAt": [2.00, 0.60] },
+    { "id": "toilet", "name": "Khu bồn cầu", "rects": [[0.05, 0.05, 1.30, 1.36]], "labelAt": [0.95, 1.05] },
+    { "id": "shower", "name": "Khu tắm ướt", "rects": [[0.05, 1.36, 1.30, 2.55]], "labelAt": [0.69, 2.20] },
+    { "id": "sink", "name": "Khu lavabo", "rects": [[1.30, 0.95, 2.75, 2.55]], "labelAt": [1.75, 1.75] },
+    { "id": "hall", "name": "Hành lang", "rects": [[-0.9, -1.1, 3.7, -0.05]], "labelAt": [1.30, -0.30] }
+  ],
+  "floors": [
+    { "rect": [0.05, 1.36, 1.26, 2.55], "color": "#87A5C2", "tile": true, "label": "Khu tắm ướt", "labelAt": [0.66, 1.92], "labelMaxWidth": 1.0 }
+  ],
+  "walls": [
+    { "from": [0, 0], "to": [2.8, 0], "openings": [ { "type": "door", "at": [1.70, 2.52], "swing": 1 } ] },
+    { "from": [0, 2.6], "to": [2.8, 2.6], "openings": [ { "type": "window", "at": [0.40, 1.10], "sill": 1.35, "top": 1.92 } ] },
+    { "from": [0, 0], "to": [0, 2.6] },
+    { "from": [2.8, 0], "to": [2.8, 2.6] },
+    { "from": [1.285, 1.48], "to": [1.285, 2.55], "material": "glass", "thickness": 0.05, "height": 1.85 }
+  ],
+  "furniture": [
+    { "id": "toilet", "name": "Bồn cầu", "template": "toilet", "at": [0.16, 0.22] },
+    { "id": "shower", "name": "Cột sen tắm", "template": "shower-column", "at": [0.14, 1.92], "movable": false },
+    { "id": "vanity", "name": "Tủ lavabo", "template": "vanity", "at": [2.08, 1.42] },
+    { "id": "mirror", "name": "Gương tráng bạc", "template": "mirror", "at": [2.63, 1.54], "movable": false },
+    { "id": "console", "name": "Kệ hành lang", "template": "console-table", "at": [1.90, -0.62] }
+  ],
+  "devices": {
+    "router": { "at": [1.40, -0.55, 1.50], "tip": "Đặt router ngoài hành lang để an toàn điện; sóng 2,4 GHz xuyên cửa/vách mỏng vào nhà vệ sinh." },
+    "laptop": { "at": [2.25, -0.47], "tip": "Laptop đặt trên kệ hành lang cạnh router, không mang vào vùng ẩm." },
+    "nodes": [
+      { "at": [-0.22, 2.20, 1.40], "tip": "Gắn mặt ngoài vách trái (phía phòng kế bên), cao 1,4 m: thiết bị khô ráo, tia CSI vẫn xuyên vách cắt khu tắm ướt." },
+      { "at": [1.40, 2.82, 1.40], "tip": "Gắn mặt ngoài vách sau, đối diện router qua căn phòng nên tia CSI cắt dọc toàn bộ nhà vệ sinh." },
+      { "at": [3.02, 2.20, 1.40], "tip": "Gắn mặt ngoài vách phải, khép tam giác phủ khu lavabo và lối cửa." },
+      { "at": [-0.22, 0.60, 1.40], "tip": "Bo mở rộng M4: mặt ngoài vách trái gần bồn cầu, bắt ngã khi đứng dậy khỏi bồn cầu." },
+      { "at": [3.02, 0.60, 1.40], "tip": "Bo mở rộng M5: mặt ngoài vách phải gần cửa, tăng số tia cắt lối ra vào." },
+      { "at": [0.45, 2.82, 1.40], "tip": "Bo mở rộng M6: mặt ngoài vách sau sát khu tắm, phủ thêm góc vòi sen." }
+    ]
+  },
+  "outlets": [
+    [-0.12, 1.85, 0.40], [1.00, 2.72, 0.40], [2.92, 1.85, 0.40], [2.40, -0.12, 0.40]
+  ],
+  "person": {
+    "entry": [2.10, 0.50],
+    "patrol": [[2.05, 0.35], [1.55, 1.05], [0.90, 1.85], [1.48, 1.25], [1.20, 0.72]]
+  },
+  "guide": [
+    { "title": "Không đưa thiết bị vào vùng ướt", "body": "Router, laptop và cả 3 bo đều ở ngoài nhà vệ sinh; sóng 2,4 GHz xuyên vách/cửa nên vẫn đo được biến động CSI bên trong." },
+    { "title": "Bố trí đối diện router", "body": "Router ở hành lang phía cửa, các bo gắn mặt ngoài 3 vách còn lại để tia CSI cắt ngang toàn bộ căn phòng." },
+    { "title": "Hộp nhựa, không dùng kim loại", "body": "Không gắn bo trong hộp kim loại hay sau gương tráng bạc vì gây phản xạ/che chắn sóng CSI." },
+    { "title": "Phủ điểm nóng trơn trượt", "body": "Các tia nên cắt cửa bước ra từ khu tắm và vùng đứng trước bồn cầu/lavabo; bật \"Bản đồ phủ\" để kiểm tra." }
+  ]
+}

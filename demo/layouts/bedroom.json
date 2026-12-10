@@ -1,0 +1,68 @@
+{
+  "$schema": "./layout.schema.json",
+  "schema": "safewave.layout/v1",
+  "id": "bedroom",
+  "name": "Phòng ngủ",
+  "category": "room",
+  "description": "Phòng ngủ đơn 4,2 × 3,8 m giống phòng thử nghiệm SafeWave; vùng xung quanh là hành lang/phòng kế bên để thử đặt thiết bị bên ngoài.",
+  "wallHeight": 2.05,
+  "wallThickness": 0.10,
+  "camera": { "yaw": -0.62, "pitch": 0.64 },
+  "site": {
+    "bounds": [-0.9, -0.7, 5.1, 4.8],
+    "ground": "#C3D3E4",
+    "label": "Hành lang / phòng kế bên",
+    "labelAt": [2.1, 4.35]
+  },
+  "rooms": [
+    { "id": "bedroom", "name": "Phòng ngủ", "type": "bedroom", "rect": [0, 0, 4.2, 3.8], "floor": "#9EB3C8", "monitor": true, "labelAt": [3.1, 2.5] }
+  ],
+  "zones": [
+    { "id": "bed", "name": "Khu giường", "rects": [[0.05, 0.05, 2.0, 2.4]], "labelAt": [1.05, 1.45] },
+    { "id": "desk", "name": "Khu bàn máy", "rects": [[2.55, 0.05, 4.15, 1.7]], "labelAt": [3.35, 1.62] },
+    { "id": "center", "name": "Trung tâm phòng", "rects": [[2.0, 0.05, 2.55, 1.7], [2.0, 1.7, 4.15, 2.8]], "labelAt": [3.05, 2.25] },
+    { "id": "rear", "name": "Khu phía cửa", "rects": [[0.05, 2.4, 2.0, 3.75], [2.0, 2.8, 4.15, 3.75]], "labelAt": [1.7, 3.25] }
+  ],
+  "floors": [
+    { "rect": [1.98, 0.9, 3.25, 2.35], "color": "#B4C7DA" }
+  ],
+  "walls": [
+    { "from": [0, 0], "to": [4.2, 0], "openings": [ { "type": "window", "at": [1.15, 2.65], "sill": 0.72, "top": 1.85 } ] },
+    { "from": [0, 3.8], "to": [4.2, 3.8], "openings": [ { "type": "door", "at": [3.08, 3.98], "swing": -1 } ] },
+    { "from": [0, 0], "to": [0, 3.8] },
+    { "from": [4.2, 0], "to": [4.2, 3.8] }
+  ],
+  "furniture": [
+    { "id": "bed", "name": "Giường đôi", "template": "bed-double", "at": [0.16, 0.16] },
+    { "id": "nightstand", "name": "Tủ đầu giường", "template": "nightstand", "at": [2.04, 0.16] },
+    { "id": "desk", "name": "Bàn máy tính", "template": "desk", "at": [3.12, 0.16] },
+    { "id": "chair", "name": "Ghế làm việc", "template": "chair", "at": [2.66, 0.68] },
+    { "id": "wardrobe", "name": "Tủ quần áo", "template": "wardrobe", "at": [0.16, 2.46] }
+  ],
+  "devices": {
+    "router": { "at": [3.55, 1.05, 1.25], "tip": "Router gia đình đặt thoáng trên kệ/bàn máy (1,2–1,5 m), không giấu trong hộc kín. Các ESP32-S3 thu CSI thụ động từ khung tin router phát ra." },
+    "laptop": { "at": [3.60, 0.70], "tip": "Laptop chạy máy chủ cục bộ đặt trên bàn máy cạnh router." },
+    "nodes": [
+      { "at": [2.12, 0.24, 1.20], "tip": "Gắn tường cửa sổ cạnh tủ đầu giường (1,1–1,3 m). Dùng adapter 5 V cố định, không dùng pin để tránh sụt áp khi phát UDP." },
+      { "at": [0.24, 2.30, 1.20], "tip": "Gắn vách trái ngang cuối giường, tạo góc nhìn vuông góc với M1 để bắt biến động pha khi bước xuống giường." },
+      { "at": [2.85, 3.56, 1.20], "tip": "Gắn tường phía cửa ra vào, khép tam giác phủ trung tâm phòng; bo thứ ba giúp loại nhiễu khi chỉ 1 bo rung." },
+      { "at": [3.96, 2.30, 1.20], "tip": "Bo mở rộng M4 (ý tưởng 6 bo): tường phải, phủ lối đi giữa bàn máy và cửa." },
+      { "at": [0.24, 0.62, 1.30], "tip": "Bo mở rộng M5: tường trái phía trên đầu giường, lấp điểm mù khi ngã cạnh đầu giường." },
+      { "at": [1.25, 3.56, 1.20], "tip": "Bo mở rộng M6: tường trước cạnh tủ quần áo, phủ góc khuất phía sau cửa." }
+    ]
+  },
+  "outlets": [
+    [2.66, 0.14, 0.36], [0.14, 2.95, 0.36], [2.15, 3.66, 0.36],
+    [4.06, 2.80, 0.36], [0.14, 1.05, 0.36], [1.70, 3.66, 0.36]
+  ],
+  "person": {
+    "entry": [3.50, 3.30],
+    "patrol": [[2.25, 1.25], [2.45, 2.25], [3.05, 2.85], [1.85, 2.95], [1.45, 2.50]]
+  },
+  "guide": [
+    { "title": "Xếp các bo thành tam giác lệch trục", "body": "Không đặt 3 ESP32-S3 thẳng hàng. Tam giác M1–M2–M3 giúp mọi hướng ngã đều cắt chéo ít nhất 2 tia CSI." },
+    { "title": "Cao độ 1,1 m – 1,4 m", "body": "Lắp ngang tầm hông–ngực để thân người chắn vùng Fresnel giữa router và các bo thu." },
+    { "title": "Cấp nguồn 5 V cố định", "body": "Cắm adapter 5 V liên tục gần chân tường. Thực nghiệm SafeWave ghi nhận lỗi rớt mạch chạy theo một cục pin khi đổi chéo." },
+    { "title": "Có thể đặt bo bên ngoài phòng", "body": "Sóng 2,4 GHz xuyên vách mỏng; kéo bo ra hành lang để giấu thiết bị, xem lại \"Bản đồ phủ\" sau khi dời." }
+  ]
+}
