@@ -5,6 +5,8 @@
 - **Không camera, không thu âm, không thiết bị đeo** — dữ liệu CSI được giữ và xử lý hoàn toàn cục bộ trên máy tính tại nhà.
 - **Đồng bộ 3 bo thu theo khe thời gian (TDM)** — mỗi bo mang mã `1–3` trong bộ nhớ bất biến NVS, gửi UDP tuần tự `25 ms/bo` (chu kỳ `75 ms`) bám đồng hồ TSF của router.
 - **Bộ dò té ngã nhiều giai đoạn & cảnh báo Telegram hai chiều** — kết hợp phát hiện va chạm, kiểm tra pha nằm yên, lọc đi bộ đều, tự tắt khi phục hồi, đếm ngược `10/20/30 s` và hỗ trợ nút xác nhận / báo nhầm từ Telegram.
+- Video demo : https://drive.google.com/file/d/1W7eZIM5Jyr4v6DR_XVv1uUForYgKCM3W/view?usp=drive_link
+- Mô hình demo: https://safewave3d.vercel.app/
 
 ---
 
